@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guess the Number - A simple web game to practice your guessing skills">
+    <title>Guess the Number Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Guess the Number</h1>
+            <p class="subtitle">Can you guess the secret number?</p>
+        </header>
+
+        <main>
+            <!-- Game Settings -->
+            <section class="settings" aria-label="Game Settings">
+                <div class="range-selector">
+                    <label for="min-range">Min:</label>
+                    <input 
+                        type="number" 
+                        id="min-range" 
+                        value="1" 
+                        min="1" 
+                        max="999"
+                        aria-label="Minimum range value"
+                    >
+                    <label for="max-range">Max:</label>
+                    <input 
+                        type="number" 
+                        id="max-range" 
+                        value="100" 
+                        min="2" 
+                        max="1000"
+                        aria-label="Maximum range value"
+                    >
+                    <button id="apply-range" class="btn btn-secondary" aria-label="Apply new range and start new game">Apply Range</button>
+                </div>
+            </section>
+
+            <!-- Game Stats -->
+            <section class="stats" aria-label="Game Statistics">
+                <div class="stat-item">
+                    <span class="stat-label">Range:</span>
+                    <span id="current-range" class="stat-value" aria-live="polite">1 - 100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Attempts Left:</span>
+                    <span id="attempts-left" class="stat-value" aria-live="polite">10</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">High Score:</span>
+                    <span id="high-score" class="stat-value" aria-live="polite">-</span>
+                </div>
+            </section>
+
+            <!-- Feedback Area -->
+            <section class="feedback-area" aria-live="assertive" aria-atomic="true">
+                <div id="feedback" class="feedback" role="status"></div>
+            </section>
+
+            <!-- Guess Input Form -->
+            <section class="game-area" aria-label="Game Controls">
+                <form id="guess-form" novalidate>
+                    <div class="input-group">
+                        <label for="guess-input" class="visually-hidden">Enter your guess</label>
+                        <input 
+                            type="number" 
+                            id="guess-input" 
+                            placeholder="Enter your guess" 
+                            min="1" 
+                            max="100"
+                            required
+                            aria-required="true"
+                            aria-describedby="feedback"
+                        >
+                        <button type="submit" id="submit-guess" class="btn btn-primary">Guess</button>
+                    </div>
+                    <div id="input-error" class="error-message" role="alert"></div>
+                </form>
+
+                <div class="action-buttons">
+                    <button id="hint-btn" class="btn btn-hint" aria-label="Get a hint">💡 Get Hint</button>
+                    <button id="new-game-btn" class="btn btn-secondary" aria-label="Start a new game">🔄 New Game</button>
+                </div>
+            </section>
+
+            <!-- Guess History -->
+            <section class="history-area" aria-label="Guess History">
+                <h2>Previous Guesses</h2>
+                <ul id="guess-history" class="guess-list" aria-live="polite"></ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ for learning | Mini Project 2025</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
